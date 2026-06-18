@@ -1,0 +1,41 @@
+/* Minimal reset: full-bleed, scroll-free, full-screen game canvas. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02131f;
+  /* Block pull-to-refresh / bounce scroll on mobile, and stop accidental text
+     selection or the iOS long-press callout over the game surface. */
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* dvh keeps the canvas full height on mobile despite dynamic browser chrome;
+   vh / -webkit-fill-available are fallbacks for older engines. */
+.subzero-game-container {
+  width: 100vw;
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100dvh;
+  /* Stop the browser from intercepting touch gestures (scroll/zoom) over the
+     game surface. */
+  touch-action: none;
+  overflow: hidden;
+}
+
+.subzero-game-container canvas {
+  display: block;
+  /* Prevent the browser from claiming drag gestures over the play surface
+     (scroll / pull-to-refresh / pinch-zoom) so the touch joystick works. */
+  touch-action: none;
+}
